@@ -1,0 +1,27 @@
+{% extends 'base.html.twig' %}
+{% block title %}Panier - Knowledge{% endblock %}
+
+{% block body %}
+<h2>Mon panier</h2>
+
+{% if items is empty %}
+    <p>Votre panier est vide.</p>
+{% else %}
+    <ul>
+        {% for key, item in items %}
+            <li>
+                {{ item.type|capitalize }} #{{ item.id }} —
+                {{ (item.price / 100)|number_format(2, ',', ' ') }} €
+
+                <form method="post" action="{{ path('app_cart_remove', {key: key}) }}" style="display:inline">
+                    <input type="hidden" name="_token" value="{{ csrf_token('cart_remove_' ~ key) }}">
+                    <button type="submit" class="btn">Retirer</button>
+                </form>
+            </li>
+        {% endfor %}
+    </ul>
+
+    <p><strong>Total : {{ (total / 100)|number_format(2, ',', ' ') }} €</strong></p>
+    <a href="{{ path('app_checkout') }}" class="btn">Payer avec Stripe</a>
+{% endif %}
+{% endblock %}

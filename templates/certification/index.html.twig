@@ -1,0 +1,37 @@
+{% extends 'base.html.twig' %}
+{% block title %}Mes achats et certifications - Knowledge{% endblock %}
+
+{% block body %}
+<h2>Mes achats</h2>
+
+{% if purchasedItems is empty %}
+    <p>Aucun achat pour le moment.</p>
+{% else %}
+    <ul>
+        {% for item in purchasedItems %}
+            <li>
+                {% if item.cursus %}
+                    <strong>Cursus :</strong>
+                    <a href="{{ path('app_cursus_show', {id: item.cursus.id}) }}">{{ item.cursus.title }}</a>
+                {% elseif item.lesson %}
+                    <strong>Leçon :</strong>
+                    <a href="{{ path('app_lesson_show', {id: item.lesson.id}) }}">{{ item.lesson.title }}</a>
+                {% endif %}
+                — {{ (item.unitPrice / 100)|number_format(2, ',', ' ') }} €
+            </li>
+        {% endfor %}
+    </ul>
+{% endif %}
+
+<h2>Mes certifications</h2>
+
+{% if certifications is empty %}
+    <p>Aucune certification obtenue pour le moment.</p>
+{% else %}
+    <ul>
+        {% for cert in certifications %}
+            <li><strong>{{ cert.theme.name }}</strong> — obtenue le {{ cert.obtainedAt|date('d/m/Y') }}</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+{% endblock %}

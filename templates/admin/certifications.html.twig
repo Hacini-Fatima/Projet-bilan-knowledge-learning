@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+{% block title %}Certifications - Admin{% endblock %}
+
+{% block body %}
+<h2>Certifications</h2>
+
+{% if certifications is empty %}
+    <p>Aucune certification.</p>
+{% else %}
+    <table>
+        <tr><th>ID</th><th>Client</th><th>Thème</th><th>Date</th></tr>
+        {% for c in certifications %}
+            <tr>
+                <td>#{{ c.id }}</td>
+                <td>{{ c.user.email }}</td>
+                <td>{{ c.theme.name }}</td>
+                <td>{{ c.obtainedAt|date('d/m/Y') }}</td>
+            </tr>
+        {% endfor %}
+    </table>
+{% endif %}
+{% endblock %}

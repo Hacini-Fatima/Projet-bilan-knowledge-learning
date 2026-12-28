@@ -1,0 +1,18 @@
+# ============================================================
+# Knowledge Learning - .gitignore
+# ============================================================
+
+# --- Symfony cache, logs, sessions ---
+/var/
+
+# --- Dependencies (reinstalled by composer install) ---
+/vendor/
+
+# --- PHPUnit local cache and config ---
+/.phpunit.cache/
+/phpunit.xml
+
+# --- Doctum cache ---
+/doctum.cache/
+
+

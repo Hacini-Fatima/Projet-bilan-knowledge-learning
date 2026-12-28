@@ -1,0 +1,31 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ cursus.title }} - Knowledge{% endblock %}
+
+{% block body %}
+<h1>{{ cursus.title }}</h1>
+<p>Prix du cursus : {{ (cursus.price / 100)|number_format(2, ',', ' ') }} €</p>
+
+{# Bouton pour acheter le cursus entier (masqué si déjà acheté ou admin) #}
+{% if not hasAccess and not is_granted('ROLE_ADMIN') %}
+    <a href="{{ path('app_cart_add_cursus', {id: cursus.id}) }}" class="btn">Acheter le cursus</a>
+{% endif %}
+
+<ul>
+    {% for lesson in cursus.lessons %}
+        <li>
+            <strong>{{ lesson.title }}</strong>
+            — {{ (lesson.price / 100)|number_format(2, ',', ' ') }} €
+
+            {# Acheter la leçon seule (masqué si déjà accès ou admin) #}
+            {% if not hasAccess and not is_granted('ROLE_ADMIN') %}
+                <a href="{{ path('app_cart_add_lesson', {id: lesson.id}) }}" class="btn">Acheter cette leçon</a>
+            {% endif %}
+
+            {# Voir la leçon (redirige si pas encore achetée) #}
+            <a href="{{ path('app_lesson_show', {id: lesson.id}) }}" class="btn">Voir</a>
+        </li>
+    {% else %}
+        <p>Aucune leçon dans ce cursus.</p>
+    {% endfor %}
+</ul>
+{% endblock %}

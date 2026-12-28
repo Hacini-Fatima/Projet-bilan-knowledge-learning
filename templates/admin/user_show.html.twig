@@ -1,0 +1,46 @@
+{% extends 'base.html.twig' %}
+{% block title %}Utilisateur {{ user.email }} - Admin{% endblock %}
+
+{% block body %}
+<h2>Compte : {{ user.email }}</h2>
+<p>Rôles : {{ user.roles|join(', ') }}</p>
+<p>Vérifié : {{ user.isVerified ? 'Oui' : 'Non' }}</p>
+
+<h3>Achats</h3>
+{% if purchases is empty %}
+    <p>Aucun achat.</p>
+{% else %}
+    <ul>
+        {% for p in purchases %}
+            <li>
+                #{{ p.id }} — {{ (p.total / 100)|number_format(2, ',', ' ') }} €
+                — {{ p.status }} — {{ p.createdAt|date('d/m/Y') }}
+            </li>
+        {% endfor %}
+    </ul>
+{% endif %}
+
+<h3>Certifications</h3>
+{% if certifications is empty %}
+    <p>Aucune certification.</p>
+{% else %}
+    <ul>
+        {% for c in certifications %}
+            <li>{{ c.theme.name }} — {{ c.obtainedAt|date('d/m/Y') }}</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+
+<h3>Leçons validées</h3>
+{% if progress is empty %}
+    <p>Aucune leçon validée.</p>
+{% else %}
+    <ul>
+        {% for pr in progress %}
+            <li>{{ pr.lesson.title }} — {{ pr.isValidated ? 'Validée' : 'Non validée' }}</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+
+<a href="{{ path('app_admin_users') }}">Retour à la liste</a>
+{% endblock %}

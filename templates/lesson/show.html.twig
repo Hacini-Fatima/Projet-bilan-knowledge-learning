@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ lesson.title }} - Knowledge{% endblock %}
+
+{% block body %}
+<h1>{{ lesson.title }}</h1>
+<p>{{ lesson.content }}</p>
+
+{% if lesson.videoUrl %}
+    <iframe width="560" height="315" src="{{ lesson.videoUrl }}" allowfullscreen></iframe>
+{% endif %}
+
+{# Afficher le bouton d'achat seulement si l'utilisateur n'a pas déjà accès (et n'est pas admin) #}
+{% if not hasAccess and not is_granted('ROLE_ADMIN') %}
+    <a href="{{ path('app_cart_add_lesson', {id: lesson.id}) }}" class="btn">Ajouter la leçon au panier</a>
+{% endif %}
+
+<form method="post" action="{{ path('app_lesson_validate', {id: lesson.id}) }}">
+    <input type="hidden" name="_token" value="{{ csrf_token('validate_lesson_' ~ lesson.id) }}">
+    <button type="submit" class="btn">Valider cette leçon</button>
+</form>
+
+{% if cursusValidated %}
+    <p class="flash-success">🎉 Cursus validé !</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ theme.name }} - Knowledge{% endblock %}
+
+{% block body %}
+<h1>{{ theme.name }}</h1>
+<ul>
+    {% for cursus in theme.cursus %}
+        <li>
+            <a href="{{ path('app_cursus_show', {id: cursus.id}) }}">{{ cursus.title }}</a>
+            — {{ (cursus.price / 100)|number_format(2, ',', ' ') }} €
+        </li>
+    {% else %}
+        <p>Aucun cursus dans ce thème.</p>
+    {% endfor %}
+</ul>
+{% endblock %}

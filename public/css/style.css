@@ -1,0 +1,55 @@
+/* Local Comic Neue font */
+@font-face {
+    font-family: 'Comic Neue';
+    src: url('/fonts/ComicNeue-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Comic Neue';
+    src: url('/fonts/ComicNeue-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+}
+
+/* Apply Comic Sans MS with local Comic Neue fallback */
+body, h1, h2, h3, h4, h5, h6, p, a, button, input, select, textarea, label, th, td {
+    font-family: 'Comic Sans MS', 'Comic Neue', 'Comic Sans', cursive;
+}
+
+body {
+    background: #f1f8fc;
+    color: #384050;
+    margin: 0;
+}
+
+/* Header */
+.header {
+    background: #00497c;
+    color: #fff;
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo { height: 50px; }
+.logo-link { display: flex; align-items: center; }
+
+.main-nav a {
+    color: #fff;
+    text-decoration: none;
+    margin-left: 1rem;
+}
+
+/* Titles */
+h1, h2 { color: #0074c7; }
+
+main { padding: 2rem; }
+
+/* Flash messages */
+.flash-success { background: #82b864; color: #fff; padding: .5rem; margin-bottom: 1rem; }
+.flash-error { background: #cd2c2e; color: #fff; padding: .5rem; margin-bottom: 1rem; }
+
+

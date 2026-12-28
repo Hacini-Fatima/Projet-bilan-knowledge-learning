@@ -1,0 +1,8 @@
+{% extends 'base.html.twig' %}
+{% block title %}Paiement réussi{% endblock %}
+
+{% block body %}
+<h2>Merci pour votre achat !</h2>
+<p>Votre commande #{{ purchase.id }} a bien été payée.</p>
+<a href="{{ path('app_home') }}">Retour à l'accueil</a>
+{% endblock %}

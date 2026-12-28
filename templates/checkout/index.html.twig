@@ -1,0 +1,28 @@
+{% extends 'base.html.twig' %}
+{% block title %}Paiement - Knowledge{% endblock %}
+
+{% block body %}
+<h2>Paiement</h2>
+<p>Total : {{ (purchase.total / 100)|number_format(2, ',', ' ') }} €</p>
+
+<div id="card-element"></div>
+<button id="submit-payment" class="btn">Payer</button>
+
+<script src="https://js.stripe.com/v3/"></script>
+<script>
+const stripe = Stripe('{{ stripe_public_key }}');
+const elements = stripe.elements();
+const card = elements.create('card');
+card.mount('#card-element');
+
+document.getElementById('submit-payment').addEventListener('click', async (e) => {
+    e.preventDefault();
+    const { paymentIntent } = await stripe.confirmCardPayment('{{ clientSecret }}', {
+        payment_method: { card: card }
+    });
+    if (paymentIntent && paymentIntent.status === 'succeeded') {
+        window.location.href = '{{ path('app_checkout_success', {id: purchase.id}) }}';
+    }
+});
+</script>
+{% endblock %}

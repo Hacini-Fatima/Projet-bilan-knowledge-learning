@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Knowledge Learning{% endblock %}</title>
+
+    {# Favicon fourni #}
+    <link rel="icon" href="{{ asset('images/favicon.png') }}">
+
+    {# Police Comic Sans MS demandée dans le brief #}
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+</head>
+<body>
+    <header class="header">
+        <a href="{{ path('app_home') }}" class="logo-link">
+            <img src="{{ asset('images/logo.jpg') }}" alt="Knowledge Learning" class="logo">
+        </a>
+
+        <nav class="main-nav">
+            <a href="{{ path('app_home') }}">Accueil</a>
+            {% if app.user %}
+                {% if is_granted('ROLE_CLIENT') %}
+                    <a href="{{ path('app_cart') }}">Panier</a>
+                    <a href="{{ path('app_certifications') }}">Certifications</a>
+                {% endif %}
+
+                {% if is_granted('ROLE_ADMIN') %}
+                    <a href="{{ path('app_admin') }}">Admin</a>
+                {% endif %}
+
+                <a href="{{ path('app_logout') }}">Déconnexion</a>
+            {% else %}
+                <a href="{{ path('app_login') }}">Connexion</a>
+                <a href="{{ path('app_register') }}">Inscription</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main>
+        {# Flash messages #}
+        {% for message in app.flashes('success') %}
+            <div class="flash-success">{{ message }}</div>
+        {% endfor %}
+        {% for message in app.flashes('error') %}
+            <div class="flash-error">{{ message }}</div>
+        {% endfor %}
+
+        {% block body %}{% endblock %}
+    </main>
+</body>
+</html>

@@ -1,0 +1,107 @@
+{
+    "name": "App\\DataFixtures\\UserFixtures",
+    "line": 10,
+    "short_desc": null,
+    "long_desc": null,
+    "hint": null,
+    "tags": [],
+    "namespace": "App\\DataFixtures",
+    "file": "C:\\Users\\hacin\\knowledge-learning\/src\\DataFixtures\\UserFixtures.php",
+    "relative_file": null,
+    "hash": "3b247f564829ccc105b32fe4ee85b6e22c5e84fc",
+    "parent": "Doctrine\\Bundle\\FixturesBundle\\Fixture",
+    "modifiers": 0,
+    "is_trait": false,
+    "is_interface": false,
+    "is_read_only": false,
+    "aliases": {
+        "User": "App\\Entity\\User",
+        "Fixture": "Doctrine\\Bundle\\FixturesBundle\\Fixture",
+        "ObjectManager": "Doctrine\\Persistence\\ObjectManager",
+        "UserPasswordHasherInterface": "Symfony\\Component\\PasswordHasher\\Hasher\\UserPasswordHasherInterface"
+    },
+    "errors": [],
+    "interfaces": [],
+    "traits": [],
+    "properties": [],
+    "methods": {
+        "__construct": {
+            "name": "__construct",
+            "line": 12,
+            "short_desc": null,
+            "long_desc": null,
+            "hint": null,
+            "hint_desc": null,
+            "tags": [],
+            "see": [],
+            "modifiers": 1,
+            "is_by_ref": "",
+            "is_intersection_type": false,
+            "exceptions": [],
+            "errors": [],
+            "parameters": {
+                "hasher": {
+                    "name": "hasher",
+                    "line": 12,
+                    "short_desc": null,
+                    "long_desc": null,
+                    "hint": [
+                        [
+                            "\\Symfony\\Component\\PasswordHasher\\Hasher\\UserPasswordHasherInterface",
+                            false
+                        ]
+                    ],
+                    "tags": [],
+                    "modifiers": 4,
+                    "default": null,
+                    "variadic": false,
+                    "is_by_ref": false,
+                    "is_read_only": false,
+                    "is_intersection_type": false
+                }
+            }
+        },
+        "load": {
+            "name": "load",
+            "line": 14,
+            "short_desc": null,
+            "long_desc": null,
+            "hint": [
+                [
+                    "void",
+                    false
+                ]
+            ],
+            "hint_desc": null,
+            "tags": [],
+            "see": [],
+            "modifiers": 1,
+            "is_by_ref": "",
+            "is_intersection_type": false,
+            "exceptions": [],
+            "errors": [],
+            "parameters": {
+                "manager": {
+                    "name": "manager",
+                    "line": 14,
+                    "short_desc": null,
+                    "long_desc": null,
+                    "hint": [
+                        [
+                            "\\Doctrine\\Persistence\\ObjectManager",
+                            false
+                        ]
+                    ],
+                    "tags": [],
+                    "modifiers": 0,
+                    "default": null,
+                    "variadic": false,
+                    "is_by_ref": false,
+                    "is_read_only": false,
+                    "is_intersection_type": false
+                }
+            }
+        }
+    },
+    "constants": []
+}

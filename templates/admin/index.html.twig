@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+{% block title %}Back-office - Knowledge{% endblock %}
+
+{% block body %}
+<h1>Back-office</h1>
+
+<ul>
+    <li><a href="{{ path('app_admin_users') }}">Utilisateurs ({{ users|length }})</a></li>
+    <li><a href="{{ path('app_admin_content') }}">Thèmes & cours ({{ themes|length }})</a></li>
+    <li><a href="{{ path('app_admin_purchases') }}">Achats ({{ purchases|length }})</a></li>
+    <li><a href="{{ path('app_admin_certifications') }}">Certifications</a></li>
+</ul>
+
+<h2>Accès direct aux pages client</h2>
+<ul>
+    <li><a href="{{ path('app_cart') }}">Panier</a></li>
+</ul>
+{% endblock %}

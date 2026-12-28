@@ -1,0 +1,82 @@
+{% extends 'base.html.twig' %}
+{% block title %}Contenus - Admin{% endblock %}
+
+{% block body %}
+<h2>Thèmes, cursus et leçons</h2>
+
+{# Formulaire ajout thème #}
+<h3>Ajouter un thème</h3>
+<form method="post" action="{{ path('app_admin_theme_new') }}">
+    <input type="hidden" name="_token" value="{{ csrf_token('theme_new') }}">
+    <input type="text" name="name" placeholder="Nom" required>
+    <input type="text" name="slug" placeholder="Slug" required>
+    <button type="submit">Ajouter</button>
+</form>
+
+{# Formulaire ajout cursus #}
+<h3>Ajouter un cursus</h3>
+<form method="post" action="{{ path('app_admin_cursus_new') }}">
+    <input type="hidden" name="_token" value="{{ csrf_token('cursus_new') }}">
+    <input type="text" name="title" placeholder="Titre" required>
+    <input type="number" name="price" placeholder="Prix (centimes)" required>
+    <select name="theme">
+        {% for theme in themes %}
+            <option value="{{ theme.id }}">{{ theme.name }}</option>
+        {% endfor %}
+    </select>
+    <button type="submit">Ajouter</button>
+</form>
+
+{# Formulaire ajout leçon #}
+<h3>Ajouter une leçon</h3>
+<form method="post" action="{{ path('app_admin_lesson_new') }}">
+    <input type="hidden" name="_token" value="{{ csrf_token('lesson_new') }}">
+    <input type="text" name="title" placeholder="Titre" required>
+    <input type="number" name="price" placeholder="Prix (centimes)" required>
+    <input type="text" name="videoUrl" placeholder="URL vidéo">
+    <textarea name="content" placeholder="Contenu"></textarea>
+    <select name="cursus">
+        {% for theme in themes %}
+            {% for cursus in theme.cursus %}
+                <option value="{{ cursus.id }}">{{ cursus.title }}</option>
+            {% endfor %}
+        {% endfor %}
+    </select>
+    <button type="submit">Ajouter</button>
+</form>
+
+<h2>Liste des thèmes</h2>
+<ul>
+    {% for theme in themes %}
+        <li>
+            <strong>{{ theme.name }}</strong>
+            <form method="post" action="{{ path('app_admin_theme_delete', {id: theme.id}) }}" style="display:inline">
+                <input type="hidden" name="_token" value="{{ csrf_token('delete_theme_' ~ theme.id) }}">
+                <button type="submit">Supprimer</button>
+            </form>
+            <ul>
+                {% for cursus in theme.cursus %}
+                    <li>
+                        {{ cursus.title }} — {{ (cursus.price / 100)|number_format(2, ',', ' ') }} €
+                        <form method="post" action="{{ path('app_admin_cursus_delete', {id: cursus.id}) }}" style="display:inline">
+                            <input type="hidden" name="_token" value="{{ csrf_token('delete_cursus_' ~ cursus.id) }}">
+                            <button type="submit">Supprimer</button>
+                        </form>
+                        <ul>
+                            {% for lesson in cursus.lessons %}
+                                <li>
+                                    {{ lesson.title }} — {{ (lesson.price / 100)|number_format(2, ',', ' ') }} €
+                                    <form method="post" action="{{ path('app_admin_lesson_delete', {id: lesson.id}) }}" style="display:inline">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('delete_lesson_' ~ lesson.id) }}">
+                                        <button type="submit">Supprimer</button>
+                                    </form>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </li>
+                {% endfor %}
+            </ul>
+        </li>
+    {% endfor %}
+</ul>
+{% endblock %}

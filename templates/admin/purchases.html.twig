@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+{% block title %}Achats - Admin{% endblock %}
+
+{% block body %}
+<h2>Liste des achats</h2>
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Client</th>
+        <th>Total</th>
+        <th>Statut</th>
+        <th>Date</th>
+        <th>Action</th>
+    </tr>
+    {% for p in purchases %}
+        <tr>
+            <td>#{{ p.id }}</td>
+            <td>{{ p.user.email }}</td>
+            <td>{{ (p.total / 100)|number_format(2, ',', ' ') }} €</td>
+            <td>{{ p.status }}</td>
+            <td>{{ p.createdAt|date('d/m/Y H:i') }}</td>
+            <td>
+                <form method="post" action="{{ path('app_admin_purchase_delete', {id: p.id}) }}" style="display:inline">
+                    <input type="hidden" name="_token" value="{{ csrf_token('delete_purchase_' ~ p.id) }}">
+                    <button type="submit">Supprimer</button>
+                </form>
+            </td>
+        </tr>
+    {% else %}
+        <tr><td colspan="6">Aucun achat.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

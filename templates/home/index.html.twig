@@ -1,0 +1,12 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<h2>Thèmes de formation</h2>
+<ul>
+    {% for theme in themes %}
+        <li>
+            <a href="{{ path('app_theme_show', {id: theme.id}) }}">{{ theme.name }}</a>
+        </li>
+    {% endfor %}
+</ul>
+{% endblock %}
